@@ -769,7 +769,7 @@ main#top { scroll-margin-top: 5rem; }
   font-style: normal;
   color: var(--accent);
   font-size: .92rem;
-  margin-bottom: .5rem;
+  margin: 3px 0 .5rem;
   font-weight: 500;
 }
 .xp-loc {
