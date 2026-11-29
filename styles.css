@@ -336,6 +336,12 @@ main#top { scroll-margin-top: 5rem; }
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .spotlight { transition: translate .2s; }
+  .spotlight:hover { translate: .5rem 0; }
+  /* Keep the original left edge clickable while the card moves. */
+  .spotlight:hover .spotlight-body h3 a::after { left: calc(-.5rem - 4px); }
+}
 .spotlight-body p { margin: 0; font-size: .9rem; color: var(--ink-soft); }
 .spotlight-illustration {
   display: block;
