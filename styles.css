@@ -288,6 +288,8 @@ main#top { scroll-margin-top: 5rem; }
 
 /* spotlight */
 .spotlight {
+  position: relative;
+  isolation: isolate;
   margin-top: 2.5rem;
   padding: 1rem 1.25rem;
   border: 1px solid var(--rule);
@@ -312,6 +314,8 @@ main#top { scroll-margin-top: 5rem; }
   background: var(--bg);
   border: 1px solid var(--rule);
 }
+/* Keep the repository link above the paper link's full-card hit area. */
+.spotlight-badges .pub-link { position: relative; z-index: 2; }
 .spotlight-body h3 {
   font-style: normal;
   font-weight: 600;
@@ -319,6 +323,18 @@ main#top { scroll-margin-top: 5rem; }
   line-height: 1.35;
   margin: 0 0 .25rem;
   color: var(--ink);
+}
+.spotlight-body h3 a { color: inherit; }
+.spotlight-body h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 8px;
+}
+.spotlight-body h3 a:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 .spotlight-body p { margin: 0; font-size: .9rem; color: var(--ink-soft); }
 .spotlight-illustration {
