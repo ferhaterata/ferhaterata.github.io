@@ -1,6 +1,22 @@
 {
   "news": [
     {
+      "date": "2026-12-18",
+      "tag": "LLM4Code 2027",
+      "featured": true,
+      "title": "KiroLean: From Lean models to fixes in KiroCrew",
+      "href": "./#pub-kharkov2027kirolean",
+      "html": "Our paper <a href=\"./#pub-kharkov2027kirolean\">KiroLean</a> was accepted for presentation at <strong>LLM4Code 2027</strong>, an ICSE workshop. We show how Lean models helped us fix two bugs in KiroCrew’s agent harness.",
+      "image": "news/assets/kiro-harness-lean.svg",
+      "imageType": "illustration",
+      "relatedLinks": [
+        {
+          "label": "Kiro blog post",
+          "href": "https://kiro.dev/blog/harness-properties-in-lean/"
+        }
+      ]
+    },
+    {
       "date": "2026-12-17",
       "tag": "ICLR 2027",
       "featured": true,

@@ -234,6 +234,36 @@
       "selected": true
     },
     {
+      "key": "kharkov2027kirolean",
+      "title": "KiroLean: Lean-Checked Contracts for Context, Memory, and Tool Use in Agent Harnesses",
+      "authors": [
+        "Yaroslav Kharkov",
+        "Ferhat Erata",
+        "Behrooz Omidvar-Tehrani",
+        "Rajdeep Mukherjee"
+      ],
+      "venue": "LLM4Code",
+      "venueFull": "Fourth International Workshop on Large Language Models for Code (ICSE 2027)",
+      "year": 2027,
+      "status": "accepted",
+      "links": [
+        {
+          "label": "Kiro blog post",
+          "url": "https://kiro.dev/blog/harness-properties-in-lean/"
+        },
+        {
+          "label": "Workshop",
+          "url": "https://llm4code.github.io/"
+        }
+      ],
+      "tags": [
+        "formal-methods",
+        "lean",
+        "software-engineering"
+      ],
+      "selected": true
+    },
+    {
       "key": "ma2027verified",
       "title": "Agentic RL with Formal Verifiers for Provably Correct Code",
       "authors": [
