@@ -1,6 +1,16 @@
 {
   "news": [
     {
+      "date": "2026-12-17",
+      "tag": "ICLR 2027",
+      "featured": true,
+      "title": "Training coding agents with verifier feedback",
+      "href": "./#pub-ma2027verified",
+      "html": "Our paper <a href=\"./#pub-ma2027verified\">Agentic RL with Formal Verifiers for Provably Correct Code</a> was accepted at <strong>ICLR 2027</strong>.",
+      "image": "news/assets/iclr-logo.svg",
+      "imageType": "logo"
+    },
+    {
       "date": "2026-11-16",
       "tag": "Career",
       "featured": true,

@@ -51,7 +51,7 @@
   // ---------- fetch helper (works from filesystem too) ----------
   // Append a version query so the browser doesn't serve a stale
   // JSON body when the file has changed.
-  const JSON_VERSION = "2026-11-15-12";
+  const JSON_VERSION = "2026-12-18-1";
   const fetchJSON = async (path) => {
     try {
       const sep = path.includes("?") ? "&" : "?";
@@ -328,7 +328,7 @@
       .join(" · ");
 
     return `
-      <li class="pub">
+      <li class="pub" id="pub-${escapeAttr(p.key)}">
         <div class="pub-pills">${pills}${linkButtons}</div>
         <h4 class="pub-title">${escapeHTML(p.title)}</h4>
         <p class="pub-authors">${authors}</p>
@@ -469,8 +469,8 @@
 
   // Wait for the sections above publications before positioning a deep link.
   Promise.all([newsReady, pubsReady, writingReady]).then(() => {
-    if (location.hash === "#publications") {
-      document.getElementById("publications")?.scrollIntoView({ block: "start" });
+    if (location.hash === "#publications" || location.hash.startsWith("#pub-")) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "start" });
     }
   });
 })();

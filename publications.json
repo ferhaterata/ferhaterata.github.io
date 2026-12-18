@@ -235,7 +235,7 @@
     },
     {
       "key": "ma2027verified",
-      "title": "Verifier-Grounded Agentic RL for Provably Correct Code",
+      "title": "Agentic RL with Formal Verifiers for Provably Correct Code",
       "authors": [
         "George Ma",
         "Yuhao Zhang",
@@ -246,10 +246,20 @@
         "Somayeh Sojoudi",
         "Hao Zhou"
       ],
-      "venue": "arXiv",
-      "venueFull": "arXiv preprint",
-      "year": 2026,
+      "venue": "ICLR",
+      "venueFull": "International Conference on Learning Representations",
+      "year": 2027,
+      "status": "accepted",
+      "doubleBlind": false,
       "links": [
+        {
+          "label": "OpenReview",
+          "url": "https://openreview.net/forum?id=cBDL3Ou0Mt"
+        },
+        {
+          "label": "PDF",
+          "url": "https://openreview.net/pdf?id=cBDL3Ou0Mt"
+        },
         {
           "label": "arXiv",
           "url": "https://arxiv.org/abs/2610.19298"

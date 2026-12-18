@@ -599,11 +599,16 @@ main#top { scroll-margin-top: 5rem; }
 [data-theme="dark"] .pub-filter[aria-pressed="true"] { color: var(--bg); }
 
 /* pub entries */
-.pub-group { margin-bottom: 1.5rem; padding: 0; border: none; }
+.pub-group {
+  --pub-year-top: var(--site-header-height);
+  margin-bottom: 1.5rem;
+  padding: 0;
+  border: none;
+}
 .pub-group:last-child { margin-bottom: 0; }
 .pub-year {
   position: sticky;
-  top: var(--site-header-height);
+  top: var(--pub-year-top);
   z-index: 10;
   background: var(--bg);
   font-style: normal;
@@ -618,18 +623,26 @@ main#top { scroll-margin-top: 5rem; }
 }
 
 @media (max-width: 900px) {
-  .pub-year {
-    top: calc(var(--site-header-height) + var(--section-bar-height));
-    padding-top: .4rem;
-  }
+  .pub-group { --pub-year-top: calc(var(--site-header-height) + var(--section-bar-height)); }
+  .pub-year { padding-top: .4rem; }
 }
 
 .pub-list { list-style: none; padding: 0; margin: 0; }
 .pub {
+  scroll-margin-top: calc(var(--pub-year-top) + 3rem);
   padding: .85rem 0;
   border-top: 1px solid var(--rule-soft);
 }
 .pub:first-child { border-top: none; padding-top: .5rem; }
+.pub:target { position: relative; }
+.pub:target::before {
+  content: "";
+  position: absolute;
+  inset: .5rem auto .5rem -.75rem;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
 
 .pub-pills {
   display: flex;
