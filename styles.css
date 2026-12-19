@@ -463,7 +463,8 @@ main#top { scroll-margin-top: 5rem; }
 .news-image-logo:has(
   img[src*="iclr-logo.svg"],
   img[src*="nvidia-logo.svg"],
-  img[src*="icml-logo.svg"]
+  img[src*="icml-logo.svg"],
+  img[src*="neurips-logo.svg"]
 ) {
   align-self: start;
   height: auto;
@@ -472,6 +473,7 @@ main#top { scroll-margin-top: 5rem; }
 .news-image-logo:has(img[src*="iclr-logo.svg"]) { aspect-ratio: 2.8; }
 .news-image-logo:has(img[src*="nvidia-logo.svg"]) { aspect-ratio: 3.5; }
 .news-image-logo:has(img[src*="icml-logo.svg"]) { aspect-ratio: 2.5; }
+.news-image-logo:has(img[src*="neurips-logo.svg"]) { aspect-ratio: 2; }
 .news-image-illustration { background: #f4f8ff; }
 .news-image-illustration img { object-fit: contain; }
 @media (max-width: 640px) {
