@@ -6,7 +6,8 @@
       "featured": true,
       "title": "KiroLean: From Lean models to fixes in KiroCrew",
       "href": "./#pub-kharkov2027kirolean",
-      "html": "Our paper <a href=\"./#pub-kharkov2027kirolean\">KiroLean</a> was accepted for presentation at <strong>LLM4Code 2027</strong>, an ICSE workshop. We show how Lean models helped us fix two bugs in KiroCrew’s agent harness.",
+      "html": "Our paper <a href=\"./#pub-kharkov2027kirolean\">KiroLean</a> was accepted to the <a href=\"https://llm4code.github.io/\">LLM4Code</a> workshop at ICSE&nbsp;2027. We show how Lean models helped us fix two bugs in KiroCrew’s agent harness.",
+      "linkedExcerpt": true,
       "image": "news/assets/kiro-harness-lean.svg",
       "imageType": "illustration",
       "relatedLinks": [
@@ -23,7 +24,7 @@
       "title": "Training coding agents with verifier feedback",
       "href": "./#pub-ma2027verified",
       "html": "Our paper <a href=\"./#pub-ma2027verified\">Agentic RL with Formal Verifiers for Provably Correct Code</a> was accepted at <strong>ICLR 2027</strong>.",
-      "image": "news/assets/iclr-logo.svg",
+      "image": "news/assets/iclr-logo.svg?v=2026-12-18-2",
       "imageType": "logo"
     },
     {

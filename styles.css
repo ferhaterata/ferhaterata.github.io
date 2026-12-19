@@ -455,12 +455,23 @@ main#top { scroll-margin-top: 5rem; }
   object-fit: contain;
   padding: .65rem;
 }
+.news-image-logo img[src*="iclr-logo.svg"],
 .news-image-logo img[src*="icml-logo.svg"],
+.news-image-logo img[src*="nvidia-logo.svg"],
 .news-image-logo img[src*="neurips-logo.svg"] { padding: 0; }
-/* The vector logo has a tight viewport with its own small inset. */
-.news-image-logo img[src*="nvidia-logo.svg"] {
-  padding: 0;
+/* Shorter frames for wide wordmarks. Reserve their space before lazy loading. */
+.news-image-logo:has(
+  img[src*="iclr-logo.svg"],
+  img[src*="nvidia-logo.svg"],
+  img[src*="icml-logo.svg"]
+) {
+  align-self: start;
+  height: auto;
+  max-height: 9rem;
 }
+.news-image-logo:has(img[src*="iclr-logo.svg"]) { aspect-ratio: 2.8; }
+.news-image-logo:has(img[src*="nvidia-logo.svg"]) { aspect-ratio: 3.5; }
+.news-image-logo:has(img[src*="icml-logo.svg"]) { aspect-ratio: 2.5; }
 .news-image-illustration { background: #f4f8ff; }
 .news-image-illustration img { object-fit: contain; }
 @media (max-width: 640px) {

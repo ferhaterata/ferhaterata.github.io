@@ -51,7 +51,7 @@
   // ---------- fetch helper (works from filesystem too) ----------
   // Append a version query so the browser doesn't serve a stale
   // JSON body when the file has changed.
-  const JSON_VERSION = "2026-12-18-1";
+  const JSON_VERSION = "2026-12-18-2";
   const fetchJSON = async (path) => {
     try {
       const sep = path.includes("?") ? "&" : "?";
@@ -77,6 +77,9 @@
     return `<ul class="news-related" aria-label="Related coverage">${links}</ul>`;
   };
 
+  const prefixNewsLinks = (html, prefix) =>
+    html.replace(/href="(?!([a-z]+:|\/|#))/gi, `href="${prefix}`);
+
   // Render one news item to HTML. `pathPrefix` is prepended to any relative
   // image or href (so the archive page at /news/ can point to detail pages
   // at /news/<slug>/ without needing the feed to be rewritten).
@@ -90,9 +93,7 @@
       ? `<figure class="news-image${imageClass}">${imgTag}</figure>`
       : "";
     // Rewrite relative hrefs inside the item's HTML body.
-    const body = pathPrefix
-      ? n.html.replace(/href="(?!([a-z]+:|\/|#))/gi, `href="${pathPrefix}`)
-      : n.html;
+    const body = pathPrefix ? prefixNewsLinks(n.html, pathPrefix) : n.html;
     const rowHref = n.href ? rewrite(n.href) : "";
     const dataHref = rowHref ? ` data-href="${escapeAttr(rowHref)}"` : "";
     return `
@@ -160,13 +161,15 @@
       const excerpt = tmp.textContent.trim();
       // Keep topic links usable in the archive without nesting anchors.
       const linkedHeadline = headlineElement?.querySelector("a[data-pub-tag]")
-        ? headlineElement.innerHTML.replace(/href="(?!([a-z]+:|\/|#))/gi, 'href="../')
+        ? prefixNewsLinks(headlineElement.innerHTML, "../")
         : null;
       return { headline, excerpt, linkedHeadline, plainHeadline };
     };
     const rewrite = (u) => /^([a-z]+:|\/|#)/i.test(u) ? u : "../" + u;
     cards.innerHTML = data.news.map((n) => {
       const { headline, excerpt, linkedHeadline, plainHeadline } = extract(n.html, n.title);
+      // Opt in to keeping inline links in an otherwise plain-text archive excerpt.
+      const linkedExcerpt = n.linkedExcerpt ? prefixNewsLinks(n.html, "../") : null;
       const href = n.href ? rewrite(n.href) : null;
       const dateLabel = `${formatDate(n.date)} · ${n.tag}`;
       const imageClass = ["logo", "illustration"].includes(n.imageType) ? ` news-image-${n.imageType}` : "";
@@ -179,11 +182,11 @@
           <div class="post-card-body">
             <span class="post-card-date">${escapeHTML(dateLabel)}</span>
             <h3 class="post-card-title${plainHeadline ? " post-card-title-plain" : ""}">${linkedHeadline || escapeHTML(headline)}</h3>
-            ${excerpt !== headline ? `<p class="post-card-excerpt">${escapeHTML(excerpt)}</p>` : ""}
+            ${excerpt !== headline ? `<p class="post-card-excerpt">${linkedExcerpt || escapeHTML(excerpt)}</p>` : ""}
             ${relatedLinks}
           </div>
           ${figure}`;
-      if ((linkedHeadline || relatedLinks) && href) {
+      if ((linkedHeadline || linkedExcerpt || relatedLinks) && href) {
         return `<div class="${cardClass} news-item-clickable" data-href="${escapeAttr(href)}" role="link" tabindex="0" aria-label="${escapeAttr(headline)}">${body}</div>`;
       }
       return href
