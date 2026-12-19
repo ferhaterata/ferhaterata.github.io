@@ -459,23 +459,28 @@ main#top { scroll-margin-top: 5rem; }
 .news-image-logo img[src*="icml-logo.svg"],
 .news-image-logo img[src*="nvidia-logo.svg"],
 .news-image-logo img[src*="neurips-logo.svg"] { padding: 0; }
-/* Shorter frames for wide wordmarks. Reserve their space before lazy loading. */
+/* Reserve shorter frames for wide news images before lazy loading. */
 .news-image-logo:has(
   img[src*="iclr-logo.svg"],
   img[src*="nvidia-logo.svg"],
   img[src*="icml-logo.svg"],
   img[src*="neurips-logo.svg"]
-) {
+),
+.news-image-illustration:has(img[src*="guardrails-automated-reasoning.png"]) {
   align-self: start;
   height: auto;
   max-height: 9rem;
+  aspect-ratio: 2;
 }
 .news-image-logo:has(img[src*="iclr-logo.svg"]) { aspect-ratio: 2.8; }
 .news-image-logo:has(img[src*="nvidia-logo.svg"]) { aspect-ratio: 3.5; }
 .news-image-logo:has(img[src*="icml-logo.svg"]) { aspect-ratio: 2.5; }
-.news-image-logo:has(img[src*="neurips-logo.svg"]) { aspect-ratio: 2; }
 .news-image-illustration { background: #f4f8ff; }
 .news-image-illustration img { object-fit: contain; }
+/* Match the artwork's edges where the mobile height limit leaves space. */
+.news-image-illustration:has(img[src*="guardrails-automated-reasoning.png"]) {
+  background: #232f3e;
+}
 @media (max-width: 640px) {
   .news-item { grid-template-columns: 1fr; gap: .75rem; }
   .news-image { width: 100%; height: 9rem; }
