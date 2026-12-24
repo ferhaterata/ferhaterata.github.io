@@ -12,6 +12,10 @@
       "imageType": "illustration",
       "relatedLinks": [
         {
+          "label": "arXiv",
+          "href": "https://arxiv.org/abs/2612.33911"
+        },
+        {
           "label": "Kiro blog post",
           "href": "https://kiro.dev/blog/harness-properties-in-lean/"
         }

@@ -248,6 +248,10 @@
       "status": "accepted",
       "links": [
         {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.33911"
+        },
+        {
           "label": "Kiro blog post",
           "url": "https://kiro.dev/blog/harness-properties-in-lean/"
         },
